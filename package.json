@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "errors:generate": "bun --bun errkit generate",
     "dev": "bun scripts/dev.ts",
@@ -42,6 +42,6 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "tako.sh": "0.0.0-419336e"
+    "tako.sh": "0.0.0-eb28685"
   }
 }
