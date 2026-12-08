@@ -56,7 +56,6 @@ export function GroupDirectory() {
         {s.groupId && (
           <Button
             variant="outline"
-            nativeButton={false}
             role="link"
             render={<Link from={route} to={route} search={{ cohort: s.cohort }} />}
           >

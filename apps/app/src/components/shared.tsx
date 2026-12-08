@@ -14,7 +14,7 @@ import { Link, useParams } from "@tanstack/react-router";
 import { AnalyticsChart } from "@/components/analytics-chart";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, PlainButton } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Empty,
@@ -74,7 +74,6 @@ export function NoEvents() {
       </EmptyHeader>
       <Button
         variant="outline"
-        nativeButton={false}
         role="link"
         render={<Link {...workspaceTarget("/settings", projectSlug)} />}
       >
@@ -317,9 +316,9 @@ export function PinChip({
   return (
     <Badge variant="outline" className="drilldown-property">
       {label}
-      <button type="button" aria-label={remove} onClick={onRemove}>
+      <PlainButton type="button" aria-label={remove} onClick={onRemove}>
         <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} aria-hidden="true" className="size-3" />
-      </button>
+      </PlainButton>
     </Badge>
   );
 }

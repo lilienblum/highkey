@@ -1,3 +1,5 @@
+import { Checkbox } from "@/components/ui/checkbox";
+import { PlainButton } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { AuthError, AuthFrame } from "@/components/auth/auth-frame";
@@ -38,7 +40,7 @@ function TwoFactor() {
       footer={
         <>
           {backup ? "Have your phone? " : "Lost your phone? "}
-          <button
+          <PlainButton
             type="button"
             className="auth-link auth-text-button"
             onClick={() => {
@@ -47,7 +49,7 @@ function TwoFactor() {
             }}
           >
             {backup ? "Use your authenticator" : "Use a backup code"}
-          </button>
+          </PlainButton>
         </>
       }
     >
@@ -70,7 +72,7 @@ function TwoFactor() {
           autoFocus
         />
         <label className="auth-check">
-          <input type="checkbox" name="trust" />
+          <Checkbox name="trust" value="on" />
           Trust this device for 30 days
         </label>
         <SubmitButton pending={form.pending}>Verify</SubmitButton>

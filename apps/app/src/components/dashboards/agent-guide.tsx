@@ -394,7 +394,10 @@ export function AgentGuideDialog({
   const { title, description } = guideCopy(intent, project.slug);
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="agent-guide-dialog" finalFocus={finalFocus}>
+      <DialogContent
+        className="agent-guide-dialog"
+        finalFocus={finalFocus ? () => finalFocus.current : undefined}
+      >
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>

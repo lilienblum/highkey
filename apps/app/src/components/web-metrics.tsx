@@ -1,3 +1,4 @@
+import { PlainButton } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { number, queryReadOnly } from "@/lib/api";
 import { growth, retainedComparison } from "@/lib/growth";
@@ -71,13 +72,13 @@ export function WebTiles({
     <section className="overview-metrics" aria-label="Website metrics">
       {metrics.map((metric) => (
         <article className="metric-widget" key={metric}>
-          <button
+          <PlainButton
             className="metric-label text-left hover:underline"
             aria-pressed={selected === metric}
             onClick={() => select(metric)}
           >
             {webMetricLabels[metric]}
-          </button>
+          </PlainButton>
           {source?.visitor_mode === "off" && needsIdentity(metric) ? (
             <p className="text-xs">
               Visitor counting is off for this source.{" "}

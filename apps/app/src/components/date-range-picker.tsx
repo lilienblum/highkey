@@ -248,14 +248,22 @@ export function DateRangePicker({
         </DropdownMenuTrigger>
         <DropdownMenuContent
           ref={menuRef}
-          anchor={controlRef}
+          anchor={controlRef.current}
           aria-label="Date range"
           className="date-period-menu"
           sideOffset={8}
-          collisionAvoidance={{ side: "none", align: "shift", fallbackAxisSide: "none" }}
-          finalFocus={calendar ? false : triggerRef}
+          finalFocus={calendar ? "none" : () => triggerRef.current}
         >
-          <DropdownMenuRadioGroup value={fixed ? "custom" : (period ?? days)}>
+          <DropdownMenuRadioGroup
+            value={fixed ? "custom" : String(period ?? days)}
+            onValueChange={(next) => {
+              if (next === "custom") showCalendar();
+              else {
+                const preset = presets.find(({ value }) => String(value) === next);
+                if (preset) selectPreset(preset.value);
+              }
+            }}
+          >
             {presetGroups.map((group, index) => (
               <Fragment key={group.label}>
                 {index > 0 && <DropdownMenuSeparator className="date-period-gap" />}
@@ -264,10 +272,9 @@ export function DateRangePicker({
                   {group.items.map(({ value, key }) => (
                     <DropdownMenuRadioItem
                       key={value}
-                      value={value}
-                      closeOnClick
+                      value={String(value)}
+                      closeOnSelect
                       className="date-period-item"
-                      onClick={() => selectPreset(value)}
                       aria-keyshortcuts={dateShortcuts ? key.toUpperCase() : undefined}
                       label={typeof value === "number" ? `Last ${value} days` : periodLabels[value]}
                     >
@@ -284,9 +291,15 @@ export function DateRangePicker({
             <DropdownMenuGroup>
               <DropdownMenuRadioItem
                 value="custom"
-                closeOnClick
+                closeOnSelect
                 className="date-period-item"
-                onClick={showCalendar}
+                onClick={fixed ? showCalendar : undefined}
+                onKeyDown={(event) => {
+                  if (fixed && (event.key === "Enter" || event.key === " ")) {
+                    event.preventDefault();
+                    showCalendar();
+                  }
+                }}
                 aria-keyshortcuts={dateShortcuts ? "C" : undefined}
                 label="Custom range"
               >
@@ -301,13 +314,12 @@ export function DateRangePicker({
       <Popover open={calendar} onOpenChange={setCalendar} modal={false}>
         <PopoverContent
           id={calendarId}
-          anchor={controlRef}
+          anchor={controlRef.current}
           align="start"
-          collisionAvoidance={{ side: "none", align: "shift", fallbackAxisSide: "none" }}
           sideOffset={8}
           className="date-range-popover"
-          initialFocus={false}
-          finalFocus={open ? false : triggerRef}
+          initialFocus="none"
+          finalFocus={open ? "none" : () => triggerRef.current}
         >
           <Button
             variant="ghost"

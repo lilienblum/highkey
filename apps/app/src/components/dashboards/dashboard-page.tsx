@@ -295,11 +295,11 @@ function DashboardActions({
           <HugeiconsIcon icon={MoreHorizontalIcon} strokeWidth={2} aria-hidden="true" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="min-w-44">
-          <DropdownMenuItem onClick={() => setDuplicating(true)}>Duplicate</DropdownMenuItem>
-          <DropdownMenuItem onClick={() => void copyJson()}>Copy JSON</DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setRevising(true)}>Revisions</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => setDuplicating(true)}>Duplicate</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => void copyJson()}>Copy JSON</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => setRevising(true)}>Revisions</DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onClick={() => setConfirming(true)}>
+          <DropdownMenuItem variant="destructive" onSelect={() => setConfirming(true)}>
             Delete
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -337,7 +337,7 @@ function DashboardActions({
         </Alert>
       )}
       <AlertDialog open={confirming} onOpenChange={(next) => !busy && setConfirming(next)}>
-        <AlertDialogContent finalFocus={trigger}>
+        <AlertDialogContent finalFocus={() => trigger.current}>
           <AlertDialogHeader>
             <AlertDialogTitle>
               Delete {stored.document.name}? Its revisions are deleted too.
@@ -369,7 +369,6 @@ function MissingDashboard({ product }: { product: Product }) {
       />
       <Button
         variant="outline"
-        nativeButton={false}
         role="link"
         render={<Link {...workspaceTarget("/", product.slug)} />}
       >

@@ -113,17 +113,17 @@ function Report({
           )
         }
       >
-        <Tabs value={index} onValueChange={(i) => select(Number(i))}>
+        <Tabs value={String(index)} onValueChange={(i) => select(Number(i))}>
           <div className="overflow-x-auto">
             <TabsList variant="line" aria-label={`${name} reports`}>
               {tabs.map(([t], i) => (
-                <TabsTrigger key={t} value={i}>
+                <TabsTrigger key={t} value={String(i)}>
                   {t}
                 </TabsTrigger>
               ))}
             </TabsList>
           </div>
-          <TabsContent value={index}>
+          <TabsContent value={String(index)}>
             <WidgetContent
               label={name}
               loading={near && !emptyGoals && result.loading}

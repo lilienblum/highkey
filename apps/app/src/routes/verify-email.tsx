@@ -47,7 +47,6 @@ function VerifyEmail() {
         <Button
           size="lg"
           className="auth-submit"
-          nativeButton={false}
           role="link"
           render={<a href={afterSignIn(search)} />}
         >
@@ -81,13 +80,7 @@ function VerifyEmail() {
       </AuthNotice>
       <AuthError>{error}</AuthError>
       {failed ? (
-        <Button
-          size="lg"
-          className="auth-submit"
-          nativeButton={false}
-          role="link"
-          render={<a href="/sign-in" />}
-        >
+        <Button size="lg" className="auth-submit" role="link" render={<a href="/sign-in" />}>
           Sign in
         </Button>
       ) : null}

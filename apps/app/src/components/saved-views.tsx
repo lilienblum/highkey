@@ -21,7 +21,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
+import { Button, PlainButton } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -186,7 +186,7 @@ export function CollapsedGroup({
             </li>
           ))}
         </ul>
-        <button
+        <PlainButton
           type="button"
           className="workspace-dashboards-menu-link"
           onClick={() => {
@@ -195,7 +195,7 @@ export function CollapsedGroup({
           }}
         >
           {actionLabel}
-        </button>
+        </PlainButton>
       </PopoverContent>
     </Popover>
   );
@@ -291,7 +291,6 @@ export function OpenSavedView<D extends ViewDocument>({
   const clear = (label: string) => (
     <Button
       variant="outline"
-      nativeButton={false}
       role="link"
       render={
         <Link
@@ -690,14 +689,16 @@ export function ViewActions<D extends ViewDocument>({
           <HugeiconsIcon icon={MoreHorizontalIcon} strokeWidth={2} aria-hidden="true" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="min-w-56">
-          <DropdownMenuItem onClick={() => void update()}>
+          <DropdownMenuItem onSelect={() => void update()}>
             Update view with current {noun}
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setRenaming(true)}>Rename</DropdownMenuItem>
-          <DropdownMenuItem onClick={() => void copyJson()}>Copy JSON</DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setGuiding(true)}>Edit with your agent</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => setRenaming(true)}>Rename</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => void copyJson()}>Copy JSON</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => setGuiding(true)}>
+            Edit with your agent
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onClick={() => setConfirming(true)}>
+          <DropdownMenuItem variant="destructive" onSelect={() => setConfirming(true)}>
             Delete
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -741,7 +742,7 @@ export function ViewActions<D extends ViewDocument>({
         </Alert>
       )}
       <AlertDialog open={confirming} onOpenChange={(next) => !busy && setConfirming(next)}>
-        <AlertDialogContent finalFocus={trigger}>
+        <AlertDialogContent finalFocus={() => trigger.current}>
           <AlertDialogHeader>
             <AlertDialogTitle>Delete {view.name}?</AlertDialogTitle>
             <AlertDialogDescription>

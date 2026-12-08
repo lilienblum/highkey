@@ -1,4 +1,5 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import type { StyledProps } from "@/lib/utils"
+import { Button as ButtonPrimitive } from "@ui-sdk/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
@@ -7,7 +8,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow-control hover:bg-primary-hover active:bg-primary-active",
+        default:
+          "bg-primary text-primary-foreground shadow-control hover:bg-primary-hover active:bg-primary-active",
         destructive:
           "bg-destructive text-destructive-foreground shadow-control hover:bg-destructive/90 active:bg-destructive/80",
         outline:
@@ -33,7 +35,7 @@ const buttonVariants = cva(
       variant: "default",
       size: "default",
     },
-  }
+  },
 )
 
 function Button({
@@ -41,7 +43,7 @@ function Button({
   variant = "default",
   size = "default",
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+}: StyledProps<typeof ButtonPrimitive> & VariantProps<typeof buttonVariants>) {
   return (
     <ButtonPrimitive
       data-slot="button"
@@ -53,4 +55,17 @@ function Button({
   )
 }
 
-export { Button, buttonVariants }
+function PlainButton({ onClick, ...props }: React.ComponentProps<"button">) {
+  return (
+    <ButtonPrimitive
+      {...props}
+      data-slot="plain-button"
+      onClick={(event) => {
+        if (event.currentTarget instanceof HTMLButtonElement)
+          onClick?.(event as React.MouseEvent<HTMLButtonElement>)
+      }}
+    />
+  )
+}
+
+export { Button, PlainButton, buttonVariants }

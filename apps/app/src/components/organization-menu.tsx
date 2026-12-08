@@ -131,12 +131,12 @@ export function OrganizationMenu({ projectSlug }: { projectSlug?: string }) {
             ))}
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => setCreating(true)}>
+          <DropdownMenuItem onSelect={() => setCreating(true)}>
             <HugeiconsIcon icon={Add01Icon} strokeWidth={2} aria-hidden="true" />
             Create organization
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => void signOut()}>
+          <DropdownMenuItem onSelect={() => void signOut()}>
             <HugeiconsIcon icon={Logout03Icon} strokeWidth={2} aria-hidden="true" />
             Sign out
           </DropdownMenuItem>

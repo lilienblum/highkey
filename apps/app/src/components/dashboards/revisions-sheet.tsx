@@ -109,7 +109,10 @@ export function RevisionsSheet({
         onOpenChange(next);
       }}
     >
-      <SheetContent finalFocus={finalFocus} className="sm:max-w-md">
+      <SheetContent
+        finalFocus={finalFocus ? () => finalFocus.current : undefined}
+        className="sm:max-w-md"
+      >
         <SheetHeader>
           <SheetTitle>Revisions</SheetTitle>
           <SheetDescription>

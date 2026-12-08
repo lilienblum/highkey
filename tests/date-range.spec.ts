@@ -375,7 +375,7 @@ test("visible preset shortcuts select periods and bracket keys navigate without 
     await page.keyboard.press("Escape");
     await expect(trigger(page)).toBeFocused();
   }
-  // Shortcuts also work inside the menu, before Base UI's typeahead.
+  // Shortcuts also work inside the menu, before UI SDK's typeahead.
   await trigger(page).click();
   await dateMenu(page).press("d");
   await expect(trigger(page)).toContainText("Today");

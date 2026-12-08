@@ -1,3 +1,4 @@
+import { Textarea } from "@/components/ui/textarea";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
@@ -78,7 +79,7 @@ export function CollectionExclusions({ id }: { id: string }) {
             {(["networks", "profiles"] as const).map((k) => (
               <label key={k}>
                 {k === "networks" ? "IP networks (CIDR)" : "Profile IDs"}, one per line
-                <textarea
+                <Textarea
                   className="block min-h-16 w-full rounded-md border bg-background p-2"
                   value={value[k].join("\n")}
                   onChange={(e) => patch({ [k]: e.target.value.split("\n") })}

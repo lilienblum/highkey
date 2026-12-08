@@ -175,21 +175,16 @@
 .auth-choice:hover {
   background: var(--surface-hover);
 }
-.auth-choice:has(input:checked) {
+.auth-choice[aria-checked="true"] {
   border-color: var(--primary);
 }
-.auth-choice:has(input:focus-visible) {
+.auth-choice:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
-.auth-choice:has(input:disabled) {
+.auth-choice[aria-disabled="true"] {
   cursor: not-allowed;
   opacity: 0.55;
-}
-.auth-choice input {
-  grid-row: span 2;
-  margin: 3px 0 0;
-  accent-color: var(--primary);
 }
 .auth-choice-title {
   font-size: 14px;
@@ -256,9 +251,6 @@
   font-size: 13px;
   color: var(--muted-foreground);
   cursor: pointer;
-}
-.auth-check input {
-  accent-color: var(--primary);
 }
 .auth-legend {
   margin-bottom: 4px;

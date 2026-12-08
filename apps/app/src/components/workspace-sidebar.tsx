@@ -18,7 +18,7 @@ import {
   Search01Icon,
   Settings02Icon,
 } from "@hugeicons/core-free-icons";
-import { Button } from "@/components/ui/button";
+import { Button, PlainButton } from "@/components/ui/button";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
@@ -467,7 +467,7 @@ function CollapsedOverview({
             </li>
           ))}
         </ul>
-        <button
+        <PlainButton
           type="button"
           className="workspace-dashboards-menu-link"
           onClick={() => {
@@ -476,7 +476,7 @@ function CollapsedOverview({
           }}
         >
           New dashboard
-        </button>
+        </PlainButton>
       </PopoverContent>
     </Popover>
   );

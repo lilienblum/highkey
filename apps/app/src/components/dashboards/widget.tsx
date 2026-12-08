@@ -96,13 +96,8 @@ function placement(widget: Widget) {
 function Hint({ widget }: { widget: Widget }) {
   if (!widget.description) return null;
   return (
-    <Popover>
-      <PopoverTrigger
-        openOnHover
-        delay={200}
-        className="widget-hint"
-        aria-label={`About ${widget.title}`}
-      >
+    <Popover openOnHover delay={200}>
+      <PopoverTrigger className="widget-hint" aria-label={`About ${widget.title}`}>
         <HugeiconsIcon icon={InformationCircleIcon} strokeWidth={2} aria-hidden="true" />
       </PopoverTrigger>
       <PopoverContent side="top" className="widget-hint-content">

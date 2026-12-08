@@ -40,10 +40,6 @@ export function ValueSelect({
     <Select
       // A value picker must not remove the page scrollbar. Enclosing dialogs own their scroll lock.
       modal={false}
-      items={[
-        ...options.map(([value, label]) => ({ value, label })),
-        ...(action ? [{ value: ":action", label: action.label }] : []),
-      ]}
       value={options.some(([key]) => key === value) ? value : null}
       onValueChange={(next) => {
         if (action && next === ":action") action.onSelect();
@@ -62,7 +58,7 @@ export function ValueSelect({
       <SelectContent alignItemWithTrigger={false} align="start" className={contentClassName}>
         <SelectGroup>
           {options.map(([key, text, optionIcon]) => (
-            <SelectItem key={key} value={key}>
+            <SelectItem key={key} value={key} label={text}>
               <span className="flex items-center gap-2">
                 {optionIcon}
                 {text}
@@ -73,7 +69,7 @@ export function ValueSelect({
         {action && (
           <>
             {options.length > 0 && <SelectSeparator />}
-            <SelectItem value=":action">
+            <SelectItem value=":action" label={action.label}>
               <span className="flex items-center gap-2">
                 {action.icon}
                 {action.label}

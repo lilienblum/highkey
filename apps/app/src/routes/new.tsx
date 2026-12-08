@@ -8,7 +8,7 @@ import { type Integration, IntegrationTabs } from "@/components/integration-guid
 import { FirstEventNotice, WebsiteCheck } from "@/components/activation";
 import { oversees } from "@/components/settings/settings-nav";
 import { type SourceDraft, SourceFields, sourceInput } from "@/components/source-settings";
-import { Button } from "@/components/ui/button";
+import { Button, PlainButton } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
 import { api, type Product, type Source } from "@/lib/api";
 import { authPost } from "@/lib/auth-client";
@@ -153,7 +153,6 @@ function NewProject() {
               {created ? (
                 <Button
                   className="w-40"
-                  nativeButton={false}
                   role="link"
                   render={<a href={`/${organization.slug}/${created.project.slug}`} />}
                 >
@@ -180,16 +179,15 @@ function NewProject() {
                 variant="link"
                 size="sm"
                 className="px-0"
-                nativeButton={false}
                 role="link"
                 render={<a href="/welcome" />}
               >
                 Switch
               </Button>
             </span>
-            <button type="button" className={LINK} onClick={() => void signOut()}>
+            <PlainButton type="button" className={LINK} onClick={() => void signOut()}>
               Sign out
-            </button>
+            </PlainButton>
           </div>
         </footer>
       </div>

@@ -98,8 +98,9 @@ function Columns({ visible, set }: { visible: Column[]; set: (c: Column[]) => vo
           {columns.map((key) => (
             <DropdownMenuCheckboxItem
               key={key}
+              value={key}
               checked={visible.includes(key)}
-              closeOnClick={false}
+              closeOnSelect={false}
               onCheckedChange={(checked) =>
                 set(columns.filter((k) => (k === key ? checked : visible.includes(k))))
               }

@@ -1,3 +1,4 @@
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { createFileRoute } from "@tanstack/react-router";
 import { AuthError, AuthFrame, AuthNotice } from "@/components/auth/auth-frame";
 import { SubmitButton, useAuthForm } from "@/components/auth/auth-fields";
@@ -36,13 +37,7 @@ function SelectOrganization() {
         <AuthNotice>
           <p>This page is part of connecting an agent. Start from your agent’s connect step.</p>
         </AuthNotice>
-        <Button
-          size="lg"
-          variant="outline"
-          nativeButton={false}
-          role="link"
-          render={<a href="/" />}
-        >
+        <Button size="lg" variant="outline" role="link" render={<a href="/" />}>
           Open Highkey
         </Button>
       </AuthFrame>
@@ -63,22 +58,20 @@ function SelectOrganization() {
     >
       <form className="auth-form" method="post" onSubmit={form.onSubmit}>
         <AuthError>{form.error}</AuthError>
-        <fieldset className="auth-choices">
-          <legend className="sr-only">Organization</legend>
+        <RadioGroup
+          className="auth-choices"
+          aria-label="Organization"
+          name="organization"
+          defaultValue={chosen}
+          required
+        >
           {viewer.organizations.map((org) => (
-            <label key={org.id} className="auth-choice">
-              <input
-                type="radio"
-                name="organization"
-                value={org.id}
-                defaultChecked={org.id === chosen}
-                required
-              />
+            <RadioGroupItem key={org.id} className="auth-choice text-left" value={org.id}>
               <span className="auth-choice-title">{org.name}</span>
               <span className="auth-choice-detail">{ROLE[org.role] ?? org.role}</span>
-            </label>
+            </RadioGroupItem>
           ))}
-        </fieldset>
+        </RadioGroup>
         <SubmitButton pending={form.pending}>Continue</SubmitButton>
       </form>
     </AuthFrame>

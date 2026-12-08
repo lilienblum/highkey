@@ -166,10 +166,10 @@ function WorkspaceError({ error }: { error: unknown }) {
         Error code: <code>{code}</code>
       </small>
       <div className="flex flex-wrap justify-center gap-3">
-        <Button nativeButton={false} role="link" render={<a href="" />}>
+        <Button role="link" render={<a href="" />}>
           Try again
         </Button>
-        <Button variant="outline" nativeButton={false} role="link" render={<a href="/" />}>
+        <Button variant="outline" role="link" render={<a href="/" />}>
           Go home
         </Button>
       </div>

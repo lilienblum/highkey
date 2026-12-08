@@ -477,9 +477,8 @@ export function EventStream({
           finalFocus={() =>
             restoreFocus.current && focusId.current
               ? (buttons.current.get(focusId.current) ??
-                document.querySelector<HTMLButtonElement>(".stream-inspect") ??
-                false)
-              : false
+                document.querySelector<HTMLButtonElement>(".stream-inspect"))
+              : null
           }
         >
           <SheetHeader className="pr-16">

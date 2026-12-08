@@ -1,3 +1,4 @@
+import { Textarea } from "@/components/ui/textarea";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
@@ -180,7 +181,7 @@ export function Cohorts({ id, select }: { id: string; select: (id: string) => vo
           {mode === "static" ? (
             <label>
               Profile IDs, one per line
-              <textarea
+              <Textarea
                 className="block min-h-28 w-full rounded-md border bg-background p-2"
                 value={members}
                 onChange={(e) => setMembers(e.target.value)}

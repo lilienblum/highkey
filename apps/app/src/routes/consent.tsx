@@ -1,3 +1,4 @@
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { AuthError, AuthFrame, AuthNotice } from "@/components/auth/auth-frame";
@@ -85,30 +86,25 @@ function Consent() {
         <dt>Organization</dt>
         <dd>{org.name}</dd>
       </dl>
-      <fieldset className="auth-choices">
-        <legend className="auth-legend">Access</legend>
-        <label className="auth-choice">
-          <input
-            type="radio"
-            name="access"
-            value="read"
-            checked={access === "read"}
-            onChange={() => setAccess("read")}
-          />
+      <RadioGroup
+        className="auth-choices"
+        aria-label="Access"
+        name="access"
+        value={access}
+        onValueChange={(next) => {
+          if (next === "read" || next === "write") setAccess(next);
+        }}
+      >
+        <span className="auth-legend" aria-hidden="true">
+          Access
+        </span>
+        <RadioGroupItem className="auth-choice text-left" value="read">
           <span className="auth-choice-title">Read only</span>
           <span className="auth-choice-detail">
             Describe projects, run queries, read dashboards and logs.
           </span>
-        </label>
-        <label className="auth-choice">
-          <input
-            type="radio"
-            name="access"
-            value="write"
-            checked={access === "write"}
-            disabled={!canWrite}
-            onChange={() => setAccess("write")}
-          />
+        </RadioGroupItem>
+        <RadioGroupItem className="auth-choice text-left" value="write" disabled={!canWrite}>
           <span className="auth-choice-title">Read and write</span>
           <span className="auth-choice-detail">
             {org.role === "viewer"
@@ -117,8 +113,8 @@ function Consent() {
                 ? "Also save dashboards and views, and manage projects, sources and keys as your role allows."
                 : "This agent asked for read access only."}
           </span>
-        </label>
-      </fieldset>
+        </RadioGroupItem>
+      </RadioGroup>
       <AuthError>{error}</AuthError>
       <div className="auth-actions">
         <Button

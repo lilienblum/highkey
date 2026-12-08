@@ -49,7 +49,10 @@ export function NameDialog({
         if (!busy) onOpenChange(next);
       }}
     >
-      <DialogContent showCloseButton={!busy} finalFocus={finalFocus}>
+      <DialogContent
+        showCloseButton={!busy}
+        finalFocus={finalFocus ? () => finalFocus.current : undefined}
+      >
         <NameForm
           title={title}
           description={description}

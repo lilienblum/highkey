@@ -1,3 +1,4 @@
+import { Textarea } from "@/components/ui/textarea";
 import type { ComponentProps } from "react";
 import type { Product } from "@/lib/api";
 import { Field, FieldDescription, FieldLabel } from "./ui/field";
@@ -11,11 +12,14 @@ export const parseWebsites = (text: string) =>
     .map((v) => v.trim())
     .filter(Boolean);
 
-export function ProjectWebsites({ id, ...props }: ComponentProps<"textarea"> & { id: string }) {
+export function ProjectWebsites({
+  id,
+  ...props
+}: ComponentProps<typeof Textarea> & { id: string }) {
   return (
     <Field>
       <FieldLabel htmlFor={id}>Websites</FieldLabel>
-      <textarea
+      <Textarea
         {...props}
         id={id}
         name="websites"

@@ -1,3 +1,4 @@
+import { PlainButton } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { AuthError, AuthFrame } from "@/components/auth/auth-frame";
 import { SubmitButton, TextField, useAuthForm } from "@/components/auth/auth-fields";
@@ -58,13 +59,13 @@ function Welcome() {
             Account settings
           </a>
           {" · "}
-          <button
+          <PlainButton
             type="button"
             className="auth-link auth-text-button"
             onClick={() => void signOut()}
           >
             Sign out
-          </button>
+          </PlainButton>
         </>
       }
     >

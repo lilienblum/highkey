@@ -29,13 +29,7 @@ function ResetPassword() {
         <AuthNotice>
           <p>Your other sessions were signed out. Sign in with your new password.</p>
         </AuthNotice>
-        <Button
-          size="lg"
-          className="auth-submit"
-          nativeButton={false}
-          role="link"
-          render={<a href="/sign-in" />}
-        >
+        <Button size="lg" className="auth-submit" role="link" render={<a href="/sign-in" />}>
           Sign in
         </Button>
       </AuthFrame>

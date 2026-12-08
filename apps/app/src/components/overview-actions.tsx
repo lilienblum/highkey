@@ -37,7 +37,7 @@ export function OverviewActions({ filters }: { filters: Record<string, unknown> 
           <HugeiconsIcon icon={MoreHorizontalIcon} strokeWidth={2} aria-hidden="true" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-max max-w-[calc(100vw-2rem)]">
-          <DropdownMenuItem onClick={() => setDuplicating(true)}>
+          <DropdownMenuItem onSelect={() => setDuplicating(true)}>
             Duplicate as dashboard
           </DropdownMenuItem>
         </DropdownMenuContent>

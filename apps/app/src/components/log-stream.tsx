@@ -1,3 +1,4 @@
+import { PlainButton } from "@/components/ui/button";
 import {
   useCallback,
   useEffect,
@@ -185,7 +186,7 @@ export function LogStream({
                 ref={virtualizer.measureElement}
                 style={{ transform: `translateY(${item.start - scrollMargin}px)` }}
               >
-                <button
+                <PlainButton
                   type="button"
                   className="log-row"
                   data-log-id={log.log_id}
@@ -218,7 +219,7 @@ export function LogStream({
                     {log.service}
                   </span>
                   <span className="log-message">{log.message}</span>
-                </button>
+                </PlainButton>
               </li>
             );
           })}

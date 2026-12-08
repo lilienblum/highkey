@@ -75,7 +75,7 @@ export function SourceIconPicker({
       >
         <SourceIcon name={name} icon={value} />
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-56 gap-3 p-3" initialFocus={selected}>
+      <PopoverContent align="end" className="w-56 gap-3 p-3" initialFocus={() => selected.current}>
         <PopoverTitle>Source icon</PopoverTitle>
         <FieldSet className="grid grid-cols-4 gap-2" aria-label="Source icons">
           {sourceIcons.map(([id, title], index) => (

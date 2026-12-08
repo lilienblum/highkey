@@ -67,13 +67,7 @@ function Join() {
           </p>
         </AuthNotice>
         {viewer ? (
-          <Button
-            size="lg"
-            variant="outline"
-            nativeButton={false}
-            role="link"
-            render={<a href="/" />}
-          >
+          <Button size="lg" variant="outline" role="link" render={<a href="/" />}>
             Open Highkey
           </Button>
         ) : null}
@@ -104,7 +98,6 @@ function Join() {
         <Button
           size="lg"
           className="auth-submit"
-          nativeButton={false}
           role="link"
           render={
             <a

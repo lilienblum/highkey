@@ -1,3 +1,4 @@
+import { PlainButton } from "@/components/ui/button";
 import { useContext, useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -50,7 +51,7 @@ import { SourceScopeReady } from "@/lib/use-query";
 import { MAX_BUFFERED_LOGS } from "@/lib/log-buffer";
 
 const direction =
-  "THESIS: A compact log workspace that keeps investigation beside the stream. OWN-WORLD: Kanagawa Wave, Geist, fine seams, Base UI controls and restrained severity colors. STORY: Search a project, locate a request, inspect its structured context. FIRST VIEWPORT: Query bar, time and follow controls, shallow volume histogram, aligned timestamp/severity/service/message rows. FORM: Extend the existing shell with the requested dense stream and a right-hand inspector.";
+  "THESIS: A compact log workspace that keeps investigation beside the stream. OWN-WORLD: Kanagawa Wave, Geist, fine seams, UI SDK controls and restrained severity colors. STORY: Search a project, locate a request, inspect its structured context. FIRST VIEWPORT: Query bar, time and follow controls, shallow volume histogram, aligned timestamp/severity/service/message rows. FORM: Extend the existing shell with the requested dense stream and a right-hand inspector.";
 export function Logs() {
   const { product } = useWorkspace();
   const { view, viewAt, invalidLogs } = validateLogsSearch(useSearch({ strict: false }));
@@ -792,13 +793,13 @@ function LogInspector({
                         <dt>{key}</dt>
                         <dd>
                           {["string", "number", "boolean"].includes(typeof value) ? (
-                            <button
+                            <PlainButton
                               type="button"
                               onClick={() => onFilter(key, value as string | number | boolean)}
                               title={`Filter by ${key}`}
                             >
                               <TypedValue value={value} />
-                            </button>
+                            </PlainButton>
                           ) : (
                             <pre>
                               <code>{highlight(JSON.stringify(value, null, 2), "json")}</code>

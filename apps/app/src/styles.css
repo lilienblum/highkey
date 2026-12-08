@@ -1,3 +1,4 @@
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@fontsource-variable/geist/index.css";
@@ -818,7 +819,7 @@ p {
   height: 100%;
   background: transparent;
 }
-[data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-active] {
+[data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-selected] {
   color: var(--primary);
 }
 [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"]::after {
@@ -830,7 +831,7 @@ p {
   background: var(--primary);
   opacity: 0;
 }
-[data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-active]::after {
+[data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-selected]::after {
   opacity: 1;
 }
 :is(.chart-controls, .workspace-toolbar-actions) [data-slot="toggle-group-item"] {
@@ -883,7 +884,7 @@ p {
   --tone-ink: color-mix(in oklab, var(--primary) 38%, var(--sidebar));
 }
 /* One state language across the rail: 25% screens, orange for the page, neutral for scope and hover. */
-[data-slot="sidebar-menu-button"]:not([data-active]):is(:hover, [data-popup-open]) {
+[data-slot="sidebar-menu-button"]:not([data-active]):is(:hover, [aria-expanded="true"]) {
   --tone-ink: color-mix(in oklab, var(--sidebar-foreground) 14%, var(--sidebar));
   background:
     var(--tone-25) 0 0 / 4px 4px,
@@ -989,7 +990,7 @@ p {
 [data-slot="select-icon"] > svg {
   transition: transform 160ms;
 }
-[data-slot="select-icon"]:where([data-popup-open]) > svg {
+[data-slot="select-trigger"][aria-expanded="true"] [data-slot="select-icon"] > svg {
   transform: rotate(180deg);
 }
 .page-content {

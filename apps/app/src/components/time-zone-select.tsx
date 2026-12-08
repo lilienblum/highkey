@@ -1,5 +1,6 @@
-import { Combobox } from "@base-ui/react/combobox";
-import { ArrowDown01Icon, Search01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+import { SelectItem, SelectTrigger } from "@/components/ui/select";
+import * as Picker from "@ui-sdk/react/select";
+import { Search01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useMemo } from "react";
 
@@ -36,62 +37,39 @@ export function TimeZoneSelect({
 }) {
   const offsets = useMemo(() => new Map(zones.map((zone) => [zone, offsetOf(zone)])), [zones]);
   return (
-    <Combobox.Root
-      items={zones}
+    <Picker.Select<string>
+      modal={false}
       value={value}
-      itemToStringLabel={label}
       onValueChange={(next) => {
-        if (next) onValueChange(next);
+        if (typeof next === "string") onValueChange(next);
       }}
     >
-      <Combobox.Trigger
-        id={id}
-        aria-label={name}
-        data-slot="select-trigger"
-        className="flex h-9 w-full min-w-0 items-center justify-between gap-2 rounded-md border border-input bg-surface-inset px-3 py-2 text-sm whitespace-nowrap text-foreground outline-none disabled:cursor-not-allowed disabled:opacity-50"
+      <SelectTrigger id={id} aria-label={name} className="w-full min-w-0">
+        <span className="truncate">{label(value)}</span>
+      </SelectTrigger>
+      <Picker.SelectContent
+        align="start"
+        sideOffset={4}
+        alignItemWithTrigger={false}
+        data-slot="select-content"
+        className="z-50 time-zone-popup w-(--anchor-width) min-w-64 text-popover-foreground data-closed:animate-out data-closed:fade-out-0"
       >
-        <Combobox.Value>
-          {(zone: string | null) => <span className="truncate">{zone ? label(zone) : ""}</span>}
-        </Combobox.Value>
-        <span data-slot="select-icon">
-          <HugeiconsIcon icon={ArrowDown01Icon} strokeWidth={2} className="size-4" />
-        </span>
-      </Combobox.Trigger>
-      <Combobox.Portal>
-        <Combobox.Positioner align="start" sideOffset={4} className="isolate z-50">
-          <Combobox.Popup
-            data-slot="select-content"
-            className="time-zone-popup w-(--anchor-width) min-w-64 text-popover-foreground data-closed:animate-out data-closed:fade-out-0"
-          >
-            <div className="time-zone-search">
-              <HugeiconsIcon icon={Search01Icon} strokeWidth={2} aria-hidden="true" />
-              <Combobox.Input placeholder="Search timezones" aria-label="Search timezones" />
-            </div>
-            <Combobox.Empty className="time-zone-empty">No matching timezone</Combobox.Empty>
-            <Combobox.List className="time-zone-list">
-              {(zone: string) => (
-                <Combobox.Item
-                  key={zone}
-                  value={zone}
-                  data-slot="select-item"
-                  className="relative flex w-full cursor-default items-center gap-2 py-2 pr-8 text-sm outline-hidden select-none"
-                >
-                  <span className="truncate">{label(zone)}</span>
-                  <span className="time-zone-offset" aria-hidden="true">
-                    {offsets.get(zone)}
-                  </span>
-                  <Combobox.ItemIndicator
-                    data-slot="select-item-indicator"
-                    className="pointer-events-none absolute right-2 flex size-4 items-center justify-center"
-                  >
-                    <HugeiconsIcon icon={Tick02Icon} strokeWidth={2} />
-                  </Combobox.ItemIndicator>
-                </Combobox.Item>
-              )}
-            </Combobox.List>
-          </Combobox.Popup>
-        </Combobox.Positioner>
-      </Combobox.Portal>
-    </Combobox.Root>
+        <div className="time-zone-search">
+          <HugeiconsIcon icon={Search01Icon} strokeWidth={2} aria-hidden="true" />
+          <Picker.SelectInput placeholder="Search timezones" aria-label="Search timezones" />
+        </div>
+        <Picker.SelectEmpty className="time-zone-empty">No matching timezone</Picker.SelectEmpty>
+        <Picker.SelectList className="time-zone-list">
+          {zones.map((zone) => (
+            <SelectItem key={zone} value={zone} label={label(zone)} className="py-2">
+              <span className="truncate">{label(zone)}</span>
+              <span className="time-zone-offset" aria-hidden="true">
+                {offsets.get(zone)}
+              </span>
+            </SelectItem>
+          ))}
+        </Picker.SelectList>
+      </Picker.SelectContent>
+    </Picker.Select>
   );
 }

@@ -574,7 +574,7 @@ export function NoProduct() {
             Create a project to get its own analytics and ingestion keys.
           </EmptyDescription>
         </EmptyHeader>
-        <Button nativeButton={false} role="link" render={<a href="/new" />}>
+        <Button role="link" render={<a href="/new" />}>
           <HugeiconsIcon
             icon={Add01Icon}
             strokeWidth={2}

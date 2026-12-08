@@ -583,7 +583,7 @@ function ProductSettings({ product }: { product: Product }) {
             key={keySource?.id}
             value={integration}
             visitorMode={keySource?.visitor_mode}
-            onValueChange={setIntegration}
+            onValueChange={(value) => value && setIntegration(value)}
             ingestionKey={newKey}
             onCopyError={() =>
               setError("Clipboard unavailable. Select the snippet and copy it manually.")

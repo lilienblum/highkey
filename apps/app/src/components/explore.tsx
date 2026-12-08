@@ -25,7 +25,7 @@ import { OpenSavedView, SaveEventViewButton, ViewActions, type SavedViewPage } f
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Cancel01Icon, FilterHorizontalIcon, PlayIcon } from "@hugeicons/core-free-icons";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, PlainButton } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -75,7 +75,6 @@ export function Explore() {
         />
         <Button
           variant="outline"
-          nativeButton={false}
           role="link"
           render={<Link {...workspaceTarget("/events", product?.slug)} search={{}} />}
         >
@@ -320,7 +319,7 @@ function ExploreProduct({ drilldown }: { drilldown?: ExploreDrilldown }) {
               {applied.source && (
                 <Badge variant="outline">
                   Client · {applied.source}
-                  <button
+                  <PlainButton
                     type="button"
                     aria-label="Remove client filter"
                     onClick={() => {
@@ -334,7 +333,7 @@ function ExploreProduct({ drilldown }: { drilldown?: ExploreDrilldown }) {
                       aria-hidden="true"
                       className="size-3"
                     />
-                  </button>
+                  </PlainButton>
                 </Badge>
               )}
               {applied.filterProperty && (
@@ -348,7 +347,6 @@ function ExploreProduct({ drilldown }: { drilldown?: ExploreDrilldown }) {
           <Button
             variant="ghost"
             size="sm"
-            nativeButton={false}
             role="link"
             render={<Link {...workspaceTarget("/events", product?.slug)} search={{}} />}
           >
