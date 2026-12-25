@@ -12,7 +12,7 @@ categories = ["api-bindings"]
 include = ["src/**", "examples/**", "README.md", "LICENSE"]
 
 [dependencies]
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls-tls-native-roots"] }
 tokio = { version = "1", features = ["time"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
